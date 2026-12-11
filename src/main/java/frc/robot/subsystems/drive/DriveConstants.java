@@ -22,17 +22,17 @@ public class DriveConstants {
   public static final double driveBaseRadius = Math.hypot(trackWidth / 2.0, wheelBase / 2.0);
   public static final Translation2d[] moduleTranslations =
       new Translation2d[] {
-        new Translation2d(trackWidth / 2.0, wheelBase / 2.0),
-        new Translation2d(trackWidth / 2.0, -wheelBase / 2.0),
-        new Translation2d(-trackWidth / 2.0, wheelBase / 2.0),
-        new Translation2d(-trackWidth / 2.0, -wheelBase / 2.0)
+        new Translation2d(wheelBase / 2, trackWidth / 2),
+        new Translation2d(wheelBase / 2, -trackWidth / 2),
+        new Translation2d(-wheelBase / 2, trackWidth / 2),
+        new Translation2d(-wheelBase / 2, -trackWidth / 2)
       };
 
   // Zeroed rotation values for each module, see setup instructions
-  public static final Rotation2d frontLeftZeroRotation = new Rotation2d(0);
-  public static final Rotation2d frontRightZeroRotation = new Rotation2d(0.0);
-  public static final Rotation2d backLeftZeroRotation = new Rotation2d(0);
-  public static final Rotation2d backRightZeroRotation = new Rotation2d(0);
+  public static final Rotation2d frontLeftZeroRotation = new Rotation2d(-Math.PI);
+  public static final Rotation2d frontRightZeroRotation = new Rotation2d(Math.PI / 2.0);
+  public static final Rotation2d backLeftZeroRotation = new Rotation2d(-Math.PI);
+  public static final Rotation2d backRightZeroRotation = new Rotation2d(Math.PI / 2.0);
 
   // Can IDs and bus names for the drive motors, turn motors, and pigeon IMU. These values are
   // defined in Constants.java.
