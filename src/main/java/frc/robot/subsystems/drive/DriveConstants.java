@@ -29,10 +29,10 @@ public class DriveConstants {
       };
 
   // Zeroed rotation values for each module, see setup instructions
-  public static final Rotation2d frontLeftZeroRotation = new Rotation2d(-Math.PI);
-  public static final Rotation2d frontRightZeroRotation = new Rotation2d(Math.PI / 2.0);
-  public static final Rotation2d backLeftZeroRotation = new Rotation2d(-Math.PI);
-  public static final Rotation2d backRightZeroRotation = new Rotation2d(Math.PI / 2.0);
+  public static final Rotation2d frontLeftZeroRotation = new Rotation2d(0);
+  public static final Rotation2d frontRightZeroRotation = new Rotation2d(0);
+  public static final Rotation2d backLeftZeroRotation = new Rotation2d(0);
+  public static final Rotation2d backRightZeroRotation = new Rotation2d(0);
 
   // Can IDs and bus names for the drive motors, turn motors, and pigeon IMU. These values are
   // defined in Constants.java.
