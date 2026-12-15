@@ -16,6 +16,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.commands.AlignCommands;
 import frc.robot.commands.DriveCommands;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.GyroIO;
@@ -139,6 +140,34 @@ public class RobotContainer {
                             new Pose2d(drive.getPose().getTranslation(), Rotation2d.kZero)),
                     drive)
                 .ignoringDisable(true));
+
+
+    // Teleop automático (mantener el botón)
+
+    // A: ir al punto de disparo frente al hub (pathfinding + alineación fina).
+    controller
+        .a()
+        .whileTrue(AlignCommands.pathfindThenAlign(drive, FieldConstants.Poses.SHOOT_FRONT));
+
+    // Y: ir al outpost.
+    controller.y().whileTrue(AlignCommands.pathfindThenAlign(drive, FieldConstants.Poses.OUTPOST));
+
+    // Right bumper: ir a la torre.
+    controller
+        .rightBumper()
+        .whileTrue(AlignCommands.pathfindThenAlign(drive, FieldConstants.Poses.TOWER));
+
+    // Left bumper: manejas tú, el robot apunta solo al hub. el launcher apunta
+    // al frente. CAMBIAR a true si el launcher dispara por atrás.
+    controller
+        .leftBumper()
+        .whileTrue(
+            AlignCommands.aimAtPoint(
+                drive,
+                () -> -controller.getLeftY(),
+                () -> -controller.getLeftX(),
+                FieldConstants.blueHubCenter,
+                false));
   }
 
   /**
