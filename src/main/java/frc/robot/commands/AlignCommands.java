@@ -19,7 +19,7 @@ import org.littletonrobotics.junction.Logger;
 
 public class AlignCommands {
 
-      private AlignCommands() {}
+  private AlignCommands() {}
 
   /**
    * Límites para pathfinding en teleop. Más bajos que el máximo del robot a propósito: en teleop
@@ -144,5 +144,4 @@ public class AlignCommands {
   private static void logTarget(Pose2d bluePose) {
     Logger.recordOutput("AlignCommands/Target", AllianceFlipUtil.apply(bluePose));
   }
-    
 }
