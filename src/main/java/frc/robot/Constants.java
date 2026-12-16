@@ -11,6 +11,7 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.RobotBase;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 /**
  * This class defines the runtime mode used by AdvantageKit. The mode is always "real" when running
@@ -80,5 +81,17 @@ public final class Constants {
         }
       }
     }
+  }
+
+  public class GripperConstants {
+    public final static int GripperID = 9;
+    public final static double GripperVelocity = 0.5;
+    public final static MotorType GripperType = MotorType.kBrushless;
+
+    public final static int GripperArmID = 10;
+    public final static double GripperArmVelocity = 0.3;
+    public final static MotorType GripperArmType = MotorType.kBrushless;
+
+    public final static double setpoint = Math.PI/2;
   }
 }
